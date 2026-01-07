@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OoPps!! I almost forgot</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:Poppins,sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:url("background1.jpg") center/cover no-repeat;
+  overflow:hidden;
+}
+
+.card{
+  width:85%;
+  max-width:1100px;
+  min-height:520px;
+  background:#fffdf8;
+  border-radius:18px;
+  padding:45px 55px;
+  box-shadow:0 25px 60px rgba(0,0,0,.25);
+  text-align:center;
+}
+
+/* JUDUL */
+h1{
+  font-family:Pacifico,cursive;
+  color:#3f63ff;
+  margin-bottom:25px;
+}
+
+/* AREA TENGAH */
+.stage{
+  min-height:320px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+/* KADO */
+.gift-box{
+  font-size:110px;
+  cursor:pointer;
+  transition:transform .3s;
+}
+
+.gift-box:hover{
+  transform:scale(1.1);
+}
+
+.click-text{
+  margin-top:15px;
+  font-size:14px;
+  color:#555;
+}
+
+/* SURPRISE */
+.surprise{
+  display:none;
+  margin-top:10px;
+}
+
+.surprise.show{
+  display:block;
+}
+
+.surprise img{
+  max-width:190px;   /* 🔹 DIKECILIN */
+  height:auto;       /* 🔒 ANTI GEPENG */
+  border-radius:16px;
+  box-shadow:0 15px 35px rgba(0,0,0,.3);
+  animation:popUp 0.9s ease-out forwards;
+}
+
+@keyframes popUp{
+  from{
+    transform:translateY(60px) scale(.6);
+    opacity:0;
+  }
+  to{
+    transform:translateY(0) scale(1);
+    opacity:1;
+  }
+}
+
+.surprise p{
+  margin-top:16px;
+  font-size:15px;
+  line-height:1.7;
+  color:#333;
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  top:-10px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* NAV */
+.nav{
+  position:fixed;
+  bottom:40px;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:0 50px;
+}
+
+.nav a{
+  background:#3f63ff;
+  color:white;
+  padding:10px 18px;
+  border-radius:20px;
+  text-decoration:none;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>OoPps!! I almost forgot</h1>
+
+  <div class="stage">
+
+    <!-- BEFORE -->
+    <div id="before">
+      <div class="gift-box" onclick="openGift()">🎁</div>
+      <div class="click-text">Click to see your birthday gift!</div>
+    </div>
+
+    <!-- AFTER -->
+    <div class="surprise" id="after">
+      <img src="foto6.jpg" alt="me">
+      <p>
+        Kado terbaikmu tahun ini...<br>
+        <b>ya aku, dong.</b><br><br>
+        Surprise! Hehe.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<div class="nav">
+  <a href="ourmoment.html">← Back</a>
+  <a href="index.html">Finish </a>
+</div>
+
+<script>
+function openGift(){
+  document.getElementById("before").style.display="none";
+  document.getElementById("after").classList.add("show");
+  launchConfetti();
+}
+
+/* CONFETTI */
+function launchConfetti(){
+  for(let i=0;i<60;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=(Math.random()*2+2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>

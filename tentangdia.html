@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Wishes For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Pacifico&family=Indie+Flower&display=swap" rel="stylesheet">
+
+<style>
+/* === STYLE DASAR === */
+*{ box-sizing: border-box; }
+
+body{
+  margin: 0; min-height: 100vh;
+  display: flex; justify-content: center; align-items: center;
+  background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url("background1.jpg") center/cover no-repeat;
+  background-color: #e0e5ec;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* === CARD PUTIH (WADAH) === */
+.card{
+  width: 90%; max-width: 800px;
+  min-height: 600px; /* Tinggi wadah */
+  
+  /* Background Putih Kaca */
+  background:#fffdf8; 
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255,255,255,0.8);
+  border-radius: 24px;
+  
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+  
+  /* Animasi muncul */
+  opacity: 0; transform: scale(0.9);
+  animation: popUp 0.8s ease forwards;
+}
+
+@keyframes popUp { to { opacity: 1; transform: scale(1); } }
+
+h1{
+  font-family: 'Pacifico', cursive;
+  color: #3f63ff; margin-bottom: 30px; font-size: 2.5rem;
+  text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+}
+
+/* === KERTAS LIPAT (CREAM) === */
+.folded-paper {
+  position: relative;
+  width: 320px;
+  
+  /* WARNA KERTAS CREAM */
+  background: #ffeaaf; 
+  /* Sedikit texture noise biar kaya kertas asli (opsional, warna solid udah oke) */
+  
+  border: 2px solid #5d4037; /* Coklat tua */
+  padding: 20px;
+  cursor: pointer;
+  
+  /* State Awal: Tertutup */
+  height: 140px; 
+  overflow: hidden;
+  transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+  
+  /* Shadow & Rotasi */
+  box-shadow: 5px 10px 15px rgba(0,0,0,0.15);
+  transform: rotate(-3deg);
+}
+
+/* Kertas Setelah Dibuka */
+.folded-paper.open {
+  height: 520px; /* Panjang kertas saat terbuka */
+  transform: rotate(0deg); /* Lurus */
+  background: #ffeaaf; /* Warna cream lebih terang dikit pas kebuka */
+  overflow-y: auto; 
+}
+
+/* Tampilan Cover (Saat Tertutup) */
+.cover-content {
+  position: absolute; top: 0; left: 0; width: 100%; height: 140px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 10; transition: opacity 0.5s;
+  background: linear-gradient(to bottom, transparent 80%, rgba(0,0,0,0.05) 100%); /* Efek lipatan bawah */
+}
+
+.folded-paper.open .cover-content {
+  opacity: 0; pointer-events: none;
+}
+
+.cover-text {
+  font-family: 'Indie Flower', cursive; font-size: 22px; font-weight: bold; color: #5d4037;
+}
+
+/* Solatip Hiasan */
+.tape {
+  width: 100px; height: 30px; background: rgba(255,255,255,0.6);
+  border: 1px solid #ddd; position: absolute; top: -12px; left: 35%;
+  transform: rotate(2deg); backdrop-filter: blur(2px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Isi Surat */
+.inner-content {
+  opacity: 0; transform: translateY(20px);
+  transition: all 0.5s ease; transition-delay: 0.3s;
+  display: flex; flex-direction: column; height: 100%;
+}
+
+.folded-paper.open .inner-content {
+  opacity: 1; transform: translateY(0);
+}
+
+/* Header */
+.paper-header {
+  display: flex; align-items: center; gap: 15px;
+  margin-bottom: 20px; border-bottom: 2px dashed #d7ccc8; padding-bottom: 10px;
+}
+.photo-frame {
+  width: 50px; height: 50px; border-radius: 50%; border: 2px solid #5d4037; 
+  overflow: hidden; flex-shrink: 0; background: #fff;
+}
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.header-text { font-family: 'Indie Flower', cursive; font-weight: bold; font-size: 16px; color: #5d4037; }
+
+/* Body Text */
+.paper-body {
+  font-family: 'Indie Flower', cursive; font-size: 15px; color: #3e2723; line-height: 1.6;
+  flex-grow: 1;
+}
+
+/* Footer Playlist */
+.paper-footer {
+  margin-top: 20px; padding-top: 15px; border-top: 2px dashed #d7ccc8; text-align: center;
+}
+.playlist-label { font-family: 'Indie Flower', cursive; font-size: 13px; margin-bottom: 8px; color: #5d4037; }
+.spotify-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #1DB954; color: white; text-decoration: none;
+  padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 500;
+  transition: transform 0.2s; border: 1px solid #1aa34a;
+}
+.spotify-btn:hover { transform: scale(1.05); }
+.spotify-icon { width: 16px; height: 16px; fill: white; }
+
+/* Navigasi */
+.nav{
+  position: fixed; bottom: 30px; width: 100%;
+  display: flex; justify-content: space-between; padding: 0 50px; pointer-events: none; z-index: 100;
+}
+.nav a{
+  pointer-events: auto; background: #3f63ff; color: white;
+  text-decoration: none; padding: 12px 24px; border-radius: 50px;
+  font-size: 14px; box-shadow: 0 10px 20px rgba(63, 99, 255, 0.3);
+  transition: all 0.3s ease;
+}
+.nav a:hover{ background: #2846d1; transform: translateY(-3px); }
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>MY WISHES 4 U</h1>
+
+  <div class="folded-paper" id="paper" onclick="openPaper()">
+    
+    <div class="tape"></div>
+
+    <div class="cover-content">
+      <div class="cover-text">For: My Love ❤</div>
+      <div style="font-size: 12px; font-family: 'Indie Flower'; margin-top:5px; color:#8d6e63;">(Tap to read)</div>
+    </div>
+
+    <div class="inner-content">
+      
+      <div class="paper-header">
+        <div class="photo-frame">
+          <img src="foto_profilku.jpg" alt="Foto"> 
+        </div>
+        <div class="header-text">
+          From: ur gf<br>
+          To: my favorite person
+        </div>
+      </div>
+      
+      <div class="paper-body">
+        my wish for you is to always have a heart full of peace and a mind free from worries.<br><br>
+        i hope every day gives you something to smile about, even the small things.<br><br>
+        i wish you strength when life gets tough, comfort when you feel tired, and love that never fades especially mine.<br><br>
+        just want you to be genuinely happy, because seeing you happy is everything to me. ❤
+      </div>
+      
+      <div class="paper-footer">
+        <div class="playlist-label">here's the playlist i made for u:</div>
+        <a href="https://open.spotify.com/playlist/06sWOHhJawryWuxqMfQAwi?si=8mgRPRzqToW6peaPeC9qUw&pi=ZRav86VlTQ2kG" target="_blank" class="spotify-btn">
+          <svg class="spotify-icon" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          Open Spotify
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <a href="lagu.html">← Back</a>
+  <a href="ourmoment.html">Home →</a>
+</div>
+
+<script>
+  function openPaper() {
+    const paper = document.getElementById('paper');
+    paper.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>

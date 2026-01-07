@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun, Orang Favoritku</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&family=Indie+Flower&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  /* Background tetap bagus */
+  background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url("background1.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  animation: fadeInBody 1s ease;
+}
+
+@keyframes fadeInBody {
+    from { opacity: 0; } to { opacity: 1; }
+}
+
+.card{
+  width:85%;
+  max-width:1100px; /* Lebar dikembalikan agar tombol nav terlihat pas proporsinya */
+  min-height:520px;
+  background:#fffdf8;
+  border-radius:18px;
+  padding:45px 55px;
+  box-shadow:0 25px 60px rgba(0,0,0,.25);
+  text-align:center;
+  transition: height 0.3s;
+}
+
+/* JUDUL */
+h1{
+  font-family:Pacifico,cursive;
+  color:#3f63ff;
+  margin-bottom:30px;
+}
+
+/* SURAT (AMPLOP) */
+#before {
+  /* Sedikit layout fix agar amplop di tengah */
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.envelope{
+  font-size:100px;
+  cursor:pointer;
+  transition:transform .3s;
+  /* Animasi berdenyut agar menarik */
+  animation: floatEnvelope 3s ease-in-out infinite;
+  /* Fix Emoji agar bagus */
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+}
+
+@keyframes floatEnvelope {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.envelope:hover{
+  transform:scale(1.1);
+  animation: none;
+}
+
+.click-text{
+  margin-top:10px;
+  font-size:14px;
+  color:#555;
+}
+
+/* KERTAS (BAGIAN INI TETAP BAGUS SEPERTI PERMINTAAN KEDUA) */
+.letter{
+  display:none;
+  margin:30px auto 0;
+  max-width:600px;
+  
+  /* Kertas Bergaris */
+  background-color: #fcf6e6; 
+  background-image: linear-gradient(transparent 34px, #a8c6e3 34px);
+  background-size: 100% 35px;
+  
+  padding: 35px 32px;
+  border-radius:10px;
+  box-shadow:0 15px 35px rgba(0,0,0,.2);
+  text-align:left;
+  animation:slideUp .8s ease forwards;
+}
+
+@keyframes slideUp{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.letter p{
+  /* Font Bagus (Indie Flower) */
+  font-family: 'Indie Flower', cursive;
+  font-size: 21px; 
+  line-height: 35px; /* Sesuai garis */
+  color:#333;
+  margin-bottom: 35px; /* Jarak antar paragraf 1 baris */
+  margin-top: 0;
+}
+
+.letter b{
+  color:#d90429; /* Merah hati */
+  font-weight: bold;
+}
+
+/* KHUSUS ENDING (HAPPY BIRTHDAY) */
+.ending {
+    text-align: center;
+    font-weight: bold;
+    color: #3f63ff !important;
+    font-size: 24px !important;
+    line-height: normal !important;
+    margin-top: 35px !important;
+}
+
+/* --- NAVIGASI (DIKEMBALIKAN KE KODINGAN AWALMU) --- */
+.nav{
+  position:fixed;
+  bottom:40px;
+  width:100%;
+  display:flex;
+  justify-content:space-between; /* Kembali ke kiri-kanan */
+  padding:0 50px;
+  z-index: 100;
+}
+
+.nav a{
+  background:#3f63ff;
+  color:white;
+  padding:10px 18px;
+  border-radius:20px;
+  text-decoration:none;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Selamat Ulang Tahun, Orang Favoritku</h1>
+
+  <div id="before">
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <div class="click-text">Click to open</div>
+  </div>
+
+  <div class="letter" id="letter">
+    <p>
+      So on your birthday, i just want to remind you—
+    </p>
+
+    <p>
+      <b>i choose you.</b>
+    </p>
+
+    <p>
+      setiap hari. setiap waktu. in every lifetime, i’d still choose you.
+    </p>
+
+    <p>
+      and i’ll say it again and again, karena ulang tahun kamu bukan cuma perayaan umur, tapi juga kesempatan buat aku bilang,
+    </p>
+
+    <p>
+      <b>I LOVE JUST YOU!</b>
+    </p>
+
+    <p>
+      hari ini, nikmatin setiap momen ya. tertawa, bahagia, dikelilingi cinta dari orang-orang terdekatmu.
+    </p>
+
+    <p>
+      dan jangan lupa, ada aku— yang paling depan, paling kenceng teriaknya:
+    </p>
+
+    <p class="ending">
+      HAPPY BIRTHDAY SAYANGGG!
+    </p>
+  </div>
+</div>
+
+<div class="nav">
+  <a href="wish.html">← Back</a>
+  <a href="lagu.html">Next →</a>
+</div>
+
+<script>
+function openLetter(){
+  document.getElementById("before").style.display="none";
+  document.getElementById("letter").style.display="block";
+}
+</script>
+
+</body>
+</html>
